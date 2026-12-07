@@ -1,14 +1,14 @@
-/* Uniform potential flow around the pointer: an illustrative, inviscid cylinder. */
+/* Uniform flow with a smooth, permeable region of slower flow at the pointer. */
 (function () {
   "use strict";
 
   function velocity(x, y, cx, cy, radius, speed) {
     const dx = x - cx, dy = y - cy;
-    const r2 = dx * dx + dy * dy;
-    if (r2 < radius * radius) return [0, 0];
-    const strength = radius * radius / (r2 * r2);
-    return [speed * (1 - strength * (dx * dx - dy * dy)),
-      -2 * speed * strength * dx * dy];
+    const influence = Math.exp(-(dx * dx + dy * dy) / (2 * radius * radius));
+    // A nonzero minimum keeps traces moving through the center. The lateral
+    // component gently bends the surrounding flow without creating a boundary.
+    return [speed * (1 - .88 * influence),
+      -.38 * speed * influence * (dy / radius) * Math.tanh(dx / radius)];
   }
 
   if (typeof module !== "undefined" && module.exports) module.exports = { velocity };
@@ -34,14 +34,6 @@
   }
   function field(x, y) { return velocity(x, y, cx, cy, radius, coarse.matches ? 65 : 105); }
   function clear() { context.fillStyle = paper; context.fillRect(0, 0, width, height); }
-  function obstacle() {
-    context.fillStyle = paper;
-    context.beginPath(); context.arc(cx, cy, radius - 1, 0, Math.PI * 2); context.fill();
-    context.strokeStyle = "rgba(52,91,64,.23)"; context.lineWidth = .8;
-    context.beginPath(); context.arc(cx, cy, radius, 0, Math.PI * 2); context.stroke();
-    context.fillStyle = "rgba(52,91,64,.35)";
-    context.beginPath(); context.arc(cx, cy, 2, 0, Math.PI * 2); context.fill();
-  }
   function staticField() {
     clear(); context.lineWidth = .7; context.strokeStyle = "rgba(52,91,64,.15)";
     for (let seed = 14; seed < height; seed += 29) {
@@ -56,7 +48,6 @@
       }
       context.stroke();
     }
-    obstacle();
   }
   function paused() { return userPaused || reducedMotion.matches; }
   function updateButton() {
@@ -75,7 +66,7 @@
     context.fillRect(0, 0, width, height);
     for (let i = 0; i < particles.length; i++) {
       let p = particles[i]; p.age += dt;
-      if (p.x > width + 20 || p.y < -30 || p.y > height + 30 || p.age > p.life || Math.hypot(p.x - cx, p.y - cy) < radius + 1) {
+      if (p.x > width + 20 || p.y < -30 || p.y > height + 30 || p.age > p.life) {
         p = particles[i] = particle(false);
       }
       const [vx, vy] = field(p.x, p.y);
@@ -86,7 +77,7 @@
       context.beginPath(); context.moveTo(p.x, p.y); context.lineTo(nx, ny); context.stroke();
       p.x = nx; p.y = ny;
     }
-    obstacle(); frame = requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
   }
   function sync() {
     if (frame) cancelAnimationFrame(frame);

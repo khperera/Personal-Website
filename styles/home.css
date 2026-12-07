@@ -1,0 +1,105 @@
+/* Homepage: a personal index of work, with the flow kept in the background. */
+.homepage {
+  --ink: #222b25;
+  --muted: #596259;
+  --green: #345b40;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.homepage .wrap,
+.homepage .site-header { width: min(1080px, calc(100% - 96px)); }
+.homepage .site-header {
+  min-height: 88px;
+  border-bottom: 0;
+}
+.homepage .brand { font-size: .92rem; font-weight: 500; }
+.homepage nav { gap: 25px; font-size: .85rem; }
+.homepage .hero {
+  grid-template-columns: 1.4fr 1fr;
+  gap: 64px;
+  min-height: 490px;
+  padding-block: 65px 88px;
+}
+.homepage .hero-copy { background: none; }
+.homepage .hero h1 {
+  max-width: 570px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.2rem, 5.5vw, 4.8rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+.homepage .intro-role { margin-top: 25px; font-size: 1.12rem; color: var(--ink); }
+.homepage .hero-description { margin-top: 15px; font-size: 1rem; max-width: 475px; line-height: 1.8; }
+.homepage .intro-links { display: flex; gap: 24px; margin-top: 25px; font-size: .9rem; }
+.homepage a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.homepage .intro-links a,
+.homepage .project-source,
+.homepage .entry-links a,
+.homepage .all-projects,
+.homepage .prose>a,
+.homepage .contact-simple a { text-decoration: underline; text-decoration-color: #9eae9e; }
+.homepage .flow-window { height: 280px; border: 0; justify-content: flex-end; }
+.homepage .flow-caption { font-size: .75rem; color: #6b766c; line-height: 1.5; }
+.homepage .editorial-section {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 55px;
+  padding-block: 48px 58px;
+  border-top: 1px solid #ccd5cb;
+}
+.homepage .section-label h2 { font-size: 1rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.6; }
+.homepage .section-label>p { margin-top: 4px; font-size: .8rem; }
+.homepage .project-entry { padding-bottom: 29px; margin-bottom: 29px; border-bottom: 1px solid #dbe3da; }
+.homepage .project-entry h3,
+.homepage .demo-list h3 { font-size: 1.35rem; line-height: 1.35; font-weight: 500; letter-spacing: -.025em; }
+.homepage .project-entry>p { margin-top: 11px; max-width: 680px; font-size: .97rem; }
+.homepage .project-entry .project-tools { font-size: .78rem; color: #6b766c; margin-top: 12px; }
+.homepage .project-figure { margin: 20px 0; min-width: 0; }
+.homepage .project-figure a { display: block; background: white; border: 1px solid #dbe3da; }
+.homepage .project-figure img { display: block; width: 100%; height: auto; max-height: 430px; object-fit: contain; }
+.homepage .project-figure figcaption { margin-top: 8px; font-size: .75rem; line-height: 1.6; color: var(--muted); }
+.homepage .project-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.homepage .project-gallery img { aspect-ratio: 1; object-fit: contain; }
+.homepage .figure-calibration { max-width: 510px; }
+.homepage .app-figure img { max-height: none; }
+.homepage .project-source,
+.homepage .entry-links { display: inline-flex; gap: 24px; margin-top: 12px; font-size: .85rem; }
+.homepage .all-projects { font-size: .88rem; }
+.homepage .prose>p { margin-bottom: 20px; font-size: 1rem; }
+.homepage .prose>a { font-size: .88rem; }
+.homepage .demo-list article+article { margin-top: 28px; }
+.homepage .demo-list p { margin-top: 8px; font-size: .95rem; }
+.homepage .contact-simple>p { margin-top: 0; }
+.homepage .site-footer { border-top: 1px solid #ccd5cb; padding-block: 25px 50px; font-size: .78rem; }
+.homepage .site-footer>a:last-child { margin-left: auto; }
+.homepage .flow-toggle { box-shadow: none; border-radius: 3px; }
+@media (max-width: 900px) {
+  .homepage .wrap, .homepage .site-header { width: calc(100% - 56px); }
+  .homepage .hero { gap: 30px; }
+  .homepage .editorial-section { grid-template-columns: 150px minmax(0, 1fr); gap: 30px; }
+}
+@media (max-width: 650px) {
+  .homepage .project-gallery { grid-template-columns: 1fr; gap: 0; }
+  .homepage .project-gallery img { aspect-ratio: auto; max-height: none; }
+  .homepage .wrap, .homepage .site-header { width: calc(100% - 40px); }
+  .homepage .site-header { min-height: 100px; gap: 13px; padding-block: 20px; }
+  .homepage nav { gap: 16px; font-size: .78rem; justify-content: flex-start; }
+  .homepage .hero { grid-template-columns: 1fr; gap: 0; padding-block: 40px 35px; min-height: 0; }
+  .homepage .hero h1 { max-width: 380px; font-size: clamp(3.1rem, 11vw, 4.3rem); }
+  .homepage .flow-window { height: 130px; }
+  .homepage .flow-caption { font-size: .7rem; }
+  .homepage .editorial-section { grid-template-columns: 1fr; gap: 24px; padding-block: 30px 38px; }
+  .homepage .section-label { display: flex; gap: 15px; align-items: baseline; flex-wrap: wrap; }
+  .homepage .section-label>p { margin: 0; }
+  .homepage .project-entry h3, .homepage .demo-list h3 { font-size: 1.23rem; }
+  .homepage .site-footer p { width: auto; order: 0; }
+}
+@media print {
+  .homepage .hero { display: block; min-height: 0; padding: 20px 0; }
+  .homepage .hero h1 { font-size: 32pt; }
+  .homepage .editorial-section { display: block; padding-block: 20px; }
+  .homepage .section-label { margin-bottom: 15px; }
+  .homepage .flow-window { display: none; }
+}
