@@ -14,11 +14,11 @@ A buildless portfolio with selected public projects, engineering background, and
 - `AdvancedRheology.html`: interactive first/third-harmonic explainer
 - `resume.html` and `styled_resume.html`: links to the current experience section, replacing outdated/empty resume pages
 
-The waveform examples and homepage scientific illustrations are conceptual, not experimental results. Existing research images remain in `images/`. Historical scripts and PDFs are retained, but the redesigned pages do not link the outdated CV.
+The waveform examples are conceptual, not experimental results. The homepage uses plain project descriptions and direct code links. Existing research images remain in `images/`. Historical scripts and PDFs are retained, but the redesigned pages do not link the outdated CV.
 
 ## Flow background
 
-The homepage has a steady left-to-right potential-flow field around a circular pointer obstacle. It continues moving when the pointer is stationary. This is an illustrative inviscid flow, not a CFD simulation. The background pauses in hidden tabs, provides a pause control, and uses static streamlines when reduced motion is enabled.
+The homepage has steady left-to-right flow that slows smoothly near the pointer. Traces pass through the center, becoming shorter as the speed decreases, without a solid disk or outline. It continues moving when the pointer is stationary. This is an illustrative velocity field, not a CFD simulation. The background pauses in hidden tabs, provides a pause control, and uses static streamlines when reduced motion is enabled.
 
 ## Local preview
 
@@ -52,4 +52,4 @@ Set the GitHub profile website field to https://khperera.github.io/Personal-Webs
 
 ## Editing
 
-Update the introduction and selected projects in `index.html`. Shared presentation lives in `styles/portfolio.css`; scientific demonstrations use `scripts/lab.js`. The homepage works with JavaScript disabled. Demo controls use native range inputs, visible labels, keyboard support, and textual explanations.
+Update the introduction and selected projects in `index.html`. Shared presentation lives in `styles/portfolio.css`, with the homepage layout in `styles/home.css`; scientific demonstrations use `scripts/lab.js`. The homepage works with JavaScript disabled. Demo controls use native range inputs, visible labels, keyboard support, and textual explanations.

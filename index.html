@@ -9,87 +9,100 @@
   <link rel="canonical" href="https://khperera.github.io/Personal-Website/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Himendra Perera — ML & Software Engineer">
-  <meta property="og:description" content="From physical signals to intelligent systems. Selected work in machine learning, imaging, and scientific software.">
+  <meta property="og:description" content="Himendra Perera. Machine learning, imaging, and scientific software. Selected projects and rheology demos.">
   <meta property="og:url" content="https://khperera.github.io/Personal-Website/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="./images/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles/portfolio.css">
+  <link rel="stylesheet" href="./styles/home.css">
   <script src="./scripts/portfolio.js" defer></script>
   <script src="./scripts/flow-field.js" defer></script>
 </head>
-<body>
+<body class="homepage">
   <canvas id="flow-background" aria-hidden="true"></canvas>
   <button id="flow-toggle" class="flow-toggle" type="button" aria-label="Toggle background flow animation" aria-pressed="true" hidden>Pause flow</button>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="./index.html" aria-label="Himendra Perera, home"><span class="brand-mark">hp.</span><span>Himendra Perera<span class="brand-degree">, PhD</span></span></a>
-    <nav aria-label="Main navigation"><a href="#work">Selected work</a><a href="#about">About</a><a href="#lab">The lab</a><a class="nav-contact" href="#contact">Let’s connect</a></nav>
+    <a class="brand" href="./index.html">Himendra Perera</a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#about">Background</a><a href="#lab">Demos</a><a href="#contact">Contact</a>
+    </nav>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">MACHINE LEARNING · SOFTWARE · PHYSICAL SYSTEMS</p>
-        <h1 id="hero-title">I build software<br>that understands<br><em>the physical world.</em></h1>
-        <p class="hero-description">I’m Himendra, a machine learning and software engineer with a PhD in Chemical Engineering. I turn complex measurements into models, useful insights, and working systems.</p>
-        <div class="actions"><a class="button button-dark" href="#work">Explore my work</a><a class="text-link" href="https://github.com/khperera">Find me on GitHub</a></div>
-        <div class="hero-foot"><span>Currently at <strong>Zoetis</strong></span><span>Research roots. Engineering mindset.</span></div>
+        <h1 id="hero-title">Himendra Perera</h1>
+        <p class="intro-role">Machine learning &amp; software engineer.</p>
+        <p class="hero-description">I work on imaging, sensor data, and scientific software. Currently at Zoetis; my research background is in chemical engineering and rheology.</p>
+        <p class="intro-links"><a href="https://github.com/khperera">GitHub</a><a href="https://www.linkedin.com/in/himendra-ml-engineer/">LinkedIn</a></p>
       </div>
-      <div class="flow-window" aria-label="Interactive background: uniform flow bends around the pointer, even while it is stationary.">
-        <div class="flow-window-top"><span>UNIFORM FLOW</span><span aria-hidden="true">→</span></div>
-        <div class="flow-window-bottom"><span>Move the pointer.<br>Then let it rest.</span><span>THE FLOW CONTINUES.</span></div>
+      <div class="flow-window" aria-label="Flow slows near the pointer and continues through its center.">
+        <p class="flow-caption">A small flow experiment. Move your pointer.</p>
       </div>
     </section>
-    <div class="discipline-band"><div class="wrap"><span>Computer vision</span><span>Scientific machine learning</span><span>Signal processing</span><span>Simulation & inference</span></div></div>
-    <section id="work" class="work-section wrap" aria-labelledby="work-title">
-      <div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2 id="work-title">Ideas, made tangible.</h2></div><p>From scientific questions to software you can explore. A selection of my public work.</p></div>
-      <div class="project-grid">
-        <article class="project">
-          <a class="project-visual visual-pinn" href="https://github.com/khperera/CO2MachineLearning" aria-label="Explore physics-informed CO2 modeling on GitHub">
-            <svg viewBox="0 0 600 300" aria-hidden="true"><defs><pattern id="pinn-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#d6e3dc"/></pattern></defs><rect width="600" height="300" fill="url(#pinn-grid)"/><g fill="none" stroke="#386c4c" stroke-width="2"><path d="M70 235Q155 235 200 195T300 95 530 64"/><path d="M70 235Q175 235 230 205T340 130 530 90" opacity=".65"/><path d="M70 235Q210 235 270 215T390 165 530 125" opacity=".4"/><path d="M70 235Q230 235 310 225T435 192 530 165" opacity=".25"/></g><g fill="#386c4c"><circle cx="200" cy="195" r="5"/><circle cx="300" cy="95" r="5"/><circle cx="450" cy="67" r="5"/></g><g fill="#395749" font-size="14" font-family="monospace"><text x="73" y="44">Physics + learning</text><text x="73" y="275">ILLUSTRATIVE DIFFUSION PROFILES</text></g></svg>
-          </a>
-          <div class="project-meta"><span>SCIENTIFIC ML</span><span>Python · DeepXDE · TensorFlow</span></div>
-          <h3><a href="https://github.com/khperera/CO2MachineLearning">Learning the physics of CO₂ diffusion</a></h3>
-          <p>Physics-informed neural networks connect diffusion equations with rheological measurements to investigate CO₂ transport in polymers.</p>
-          <a class="text-link" href="https://github.com/khperera/CO2MachineLearning">Explore the repository</a>
+
+    <section id="work" class="work-section wrap editorial-section" aria-labelledby="work-title">
+      <div class="section-label"><h2 id="work-title">Selected work</h2><p>Public projects</p></div>
+      <div class="project-list">
+        <article class="project-entry">
+          <h3><a href="https://github.com/khperera/CO2MachineLearning">CO2 diffusion modeling</a></h3>
+          <figure class="project-figure"><a href="./images/co2-diffusion.webp"><img src="./images/co2-diffusion.webp" width="1600" height="1181" alt="Diffusion coefficient versus temperature with experimental points and literature series labeled Sato and Wang" loading="lazy" decoding="async"></a><figcaption>Saved research output: inferred diffusion coefficients and literature comparisons.</figcaption></figure>
+          <p>Physics-informed neural networks for studying CO2 transport in polymers from diffusion equations and rheological measurements.</p>
+          <p class="project-tools">Python / DeepXDE / TensorFlow</p>
+          <a class="project-source" href="https://github.com/khperera/CO2MachineLearning">Code &amp; research notes</a>
         </article>
-        <article class="project">
-          <a class="project-visual visual-confocal" href="./ImageProcessing.html" aria-label="Read about confocal image analysis">
-            <svg viewBox="0 0 600 300" aria-hidden="true"><defs><pattern id="particles" width="155" height="110" patternUnits="userSpaceOnUse"><circle cx="36" cy="34" r="11" fill="#d0eaa1" opacity=".8"/><circle cx="111" cy="73" r="8" fill="#b6d27b" opacity=".9"/><circle cx="145" cy="9" r="5" fill="#a1bf78"/></pattern></defs><rect width="600" height="300" fill="#17251f"/><rect width="600" height="300" fill="url(#particles)"/><g fill="none" stroke="#8ca994" stroke-width="1"><path d="m36 34 75 39 80-39 75 39 80-39 75 39 80-39M36 144l75 39 80-39 75 39 80-39 75 39 80-39M111 73v110m155-110v110m155-110v110" opacity=".6"/><rect x="170" y="12" width="42" height="44"/><rect x="247" y="53" width="40" height="40"/></g><g fill="#bed0c2" font-size="13" font-family="monospace"><text x="24" y="278">PARTICLE NETWORK · CONCEPTUAL VIEW</text></g></svg>
-          </a>
-          <div class="project-meta"><span>COMPUTER VISION</span><span>Python · OpenCV · 3D analysis</span></div>
-          <h3><a href="./ImageProcessing.html">Seeing structure in confocal images</a></h3>
-          <p>Segmentation and 3D particle analysis reveal how microscopic structures and their neighbor relationships change under shear.</p>
-          <a class="text-link" href="./ImageProcessing.html">See the project</a>
+        <article class="project-entry">
+          <h3><a href="./ImageProcessing.html">Confocal image analysis</a></h3>
+          <div class="project-gallery">
+            <figure class="project-figure"><a href="./images/confocal-showcase.png"><img src="./images/confocal-showcase.png" width="844" height="841" alt="Confocal microscopy image with numbered particle detections and blue neighbor connections" loading="lazy" decoding="async"></a><figcaption>Particle detections and neighbor connections over the microscopy image.</figcaption></figure>
+            <figure class="project-figure"><a href="./images/confocal-neighbors.webp"><img src="./images/confocal-neighbors.webp" width="1600" height="1200" alt="Average neighbor counts plotted against strain for several weight-percent series" loading="lazy" decoding="async"></a><figcaption>Archived neighbor-count analysis across strain conditions.</figcaption></figure>
+          </div>
+          <p>Segmenting particles in microscopy images, reconstructing their positions in 3D, and examining neighbor relationships under shear.</p>
+          <p class="project-tools">Python / OpenCV / 3D analysis</p>
+          <div class="entry-links"><a href="./ImageProcessing.html">Project &amp; demonstration</a><a href="https://github.com/khperera/ConfocalShearAnalysis">Code</a></div>
         </article>
-        <article class="project project-compact">
-          <div class="project-meta"><span>SIGNALS & INSTRUMENTATION</span><span>Python · Scientific computing</span></div>
+        <article class="project-entry">
           <h3><a href="https://github.com/khperera/AcousticRheology">Acoustic rheology</a></h3>
-          <p>Exploring material response through acoustic measurements and computational analysis. Research notebooks from my work at the intersection of signals and soft materials.</p>
-          <a class="text-link" href="https://github.com/khperera/AcousticRheology">Explore the notebooks</a>
+          <figure class="project-figure figure-calibration"><a href="./images/acoustic-calibration.webp"><img src="./images/acoustic-calibration.webp" width="570" height="500" alt="Acoustic calibration gain against frequency for six voltage settings" loading="lazy" decoding="async"></a><figcaption>A saved calibration sweep from the research notebooks.</figcaption></figure>
+          <p>Research notebooks for analyzing acoustic measurements and material response.</p>
+          <p class="project-tools">Python / Signal processing</p>
+          <a class="project-source" href="https://github.com/khperera/AcousticRheology">Code &amp; notebooks</a>
         </article>
-        <article class="project project-compact">
-          <div class="project-meta"><span>INDEPENDENT SOFTWARE</span><span>JavaScript · SQLite · Android</span></div>
+        <article class="project-entry">
           <h3><a href="https://github.com/khperera/LiftTracker">LiftTracker</a></h3>
-          <p>A training planner built around Hevy: import completed workouts, calculate progression, and sync the next plan. Built for the browser and Android, with local data storage.</p>
-          <a class="text-link" href="https://github.com/khperera/LiftTracker">Explore the app</a>
+          <figure class="project-figure app-figure"><a href="./images/lifttracker-today.webp"><img src="./images/lifttracker-today.webp" width="1440" height="720" alt="LiftTracker workout screen with prescribed weights, reps, effort targets, and Hevy sync controls" loading="lazy" decoding="async"></a><figcaption>Today's workout, using synthetic sample data.</figcaption></figure>
+          <figure class="project-figure app-figure"><a href="./images/lifttracker-progression.webp"><img src="./images/lifttracker-progression.webp" width="1440" height="940" alt="LiftTracker progression screen with editable rep and effort charts over a training cycle" loading="lazy" decoding="async"></a><figcaption>Planning reps and effort across the training cycle.</figcaption></figure>
+          <p>A training planner I built around Hevy. It imports completed workouts, calculates progression, and syncs the next plan, with local storage in the browser and on Android.</p>
+          <p class="project-tools">JavaScript / SQLite / Android</p>
+          <a class="project-source" href="https://github.com/khperera/LiftTracker">Code</a>
         </article>
-      </div>
-      <div class="work-footer"><span>There’s more behind the experiments.</span><a class="text-link" href="https://github.com/khperera?tab=repositories">Browse all repositories</a></div>
-    </section>
-    <section id="about" class="about-section" aria-labelledby="about-title"><div class="wrap about-grid">
-      <div><p class="eyebrow">A LITTLE ABOUT ME</p><h2 id="about-title">At home between<br>science and software.</h2><p class="about-signature">Himendra Perera, PhD</p></div>
-      <div class="about-copy"><p class="large-copy">My work starts where the real world gets complicated: noisy measurements, physical constraints, and questions that don’t fit neatly into a dataset.</p><p>I’m a Senior ML / Software Engineer at Zoetis. My background in chemical engineering and scientific computing shapes how I approach machine learning, imaging, sensor data, and simulation.</p><p>I enjoy connecting the whole system: understanding the measurement, building the model, and making the software work beyond a notebook.</p><div class="toolbox"><span>Python</span><span>PyTorch / TensorFlow</span><span>OpenCV</span><span>CUDA / TensorRT</span><span>C++</span><span>Scientific computing</span></div><a class="text-link" href="https://www.linkedin.com/in/himendra-ml-engineer/">More about my experience on LinkedIn</a></div>
-    </div></section>
-    <section id="lab" class="lab-section wrap" aria-labelledby="lab-title">
-      <div class="section-heading"><div><p class="eyebrow">THE INTERACTIVE LAB</p><h2 id="lab-title">A little intuition goes a long way.</h2></div><p>Scientific ideas are easier to understand when you can play with them.</p></div>
-      <div class="lab-grid">
-        <a class="lab-card" href="./RheologyBasics.html"><span class="lab-type">INTERACTIVE EXPLAINER</span><svg viewBox="0 0 280 90" aria-hidden="true"><path d="M0 45H280" stroke="#9aa99e" stroke-width="1" fill="none"/><path d="M0 45Q35-15 70 45T140 45T210 45T280 45" stroke="#345840" stroke-width="2.5" fill="none"/><path d="M0 70Q35 10 70 70T140 70T210 70T280 70" stroke="#ad793c" stroke-width="2" fill="none"/></svg><h3>Solid, liquid, or somewhere between?</h3><p>Change the phase angle and see how an oscillating material responds.</p><span class="text-link">Explore oscillatory rheology</span></a>
-        <a class="lab-card" href="./AdvancedRheology.html"><span class="lab-type">INTERACTIVE EXPLAINER</span><svg viewBox="0 0 280 90" aria-hidden="true"><path d="M0 45H280" stroke="#9aa99e" stroke-width="1" fill="none"/><path d="M0 45C15 0 20 90 35 45S55 0 70 45 90 90 105 45 125 0 140 45 160 90 175 45 195 0 210 45 230 90 245 45 265 0 280 45" stroke="#345840" stroke-width="2.5" fill="none"/></svg><h3>When a simple wave isn’t enough.</h3><p>Add harmonics to explore the shape of a nonlinear material response.</p><span class="text-link">Explore Fourier rheology</span></a>
+        <a class="all-projects" href="https://github.com/khperera?tab=repositories">All repositories on GitHub</a>
       </div>
     </section>
-    <section id="contact" class="contact-section"><div class="wrap contact-inner"><div><p class="eyebrow">LET’S CONNECT</p><h2>Working on something<br>in the physical world?</h2><p>I’m interested in conversations about scientific ML, imaging, and building useful systems.</p></div><div class="contact-links"><a href="https://www.linkedin.com/in/himendra-ml-engineer/">Connect on LinkedIn</a><a href="https://github.com/khperera">Explore my GitHub</a></div></div></section>
+
+    <section id="about" class="wrap editorial-section" aria-labelledby="about-title">
+      <div class="section-label"><h2 id="about-title">Background</h2></div>
+      <div class="prose">
+        <p>I'm a Senior ML / Software Engineer at Zoetis, working with machine learning, imaging, and sensor data.</p>
+        <p>My PhD is in Chemical Engineering. The scientific projects here come from work on polymers, rheology, and confocal microscopy. That work involved experiments as well as the code needed to analyze them.</p>
+        <p>Most of my work is in Python, with PyTorch, TensorFlow, and OpenCV. I also work with C++, CUDA, and TensorRT for inference.</p>
+        <a href="https://www.linkedin.com/in/himendra-ml-engineer/">Experience on LinkedIn</a>
+      </div>
+    </section>
+
+    <section id="lab" class="wrap editorial-section" aria-labelledby="lab-title">
+      <div class="section-label"><h2 id="lab-title">Rheology demos</h2><p>Interactive notes</p></div>
+      <div class="demo-list">
+        <article><h3><a href="./RheologyBasics.html">Stress, strain, and phase angle</a></h3><p>Adjust the phase angle to see elastic and viscous response.</p></article>
+        <article><h3><a href="./AdvancedRheology.html">Harmonics and nonlinear response</a></h3><p>Add a third harmonic and see how it changes the waveform.</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap editorial-section contact-simple" aria-labelledby="contact-title">
+      <div class="section-label"><h2 id="contact-title">Contact</h2></div>
+      <p>Find me on <a href="https://www.linkedin.com/in/himendra-ml-engineer/">LinkedIn</a> or <a href="https://github.com/khperera">GitHub</a>.</p>
+    </section>
   </main>
-  <footer class="site-footer wrap"><a class="brand-mark" href="./index.html" aria-label="Back to home">hp.</a><p>Himendra Perera · Science, software, and everything between.</p><a href="#main">Back to top</a></footer>
+  <footer class="site-footer wrap"><p>Himendra Perera, PhD</p><a href="#main">Back to top</a></footer>
 </body>
 </html>
-
